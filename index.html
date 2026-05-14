@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WE GO · Seniors · L3 · Session 3</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Barlow:wght@400;600;700;800;900&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --navy: #05046A;
+    --yellow: #F1C405;
+    --white: #FFFFFF;
+    --c1: #7B2FBE;
+    --c2: #0057FF;
+    --c3: #FFB800;
+    --c4: #00C853;
+    --c5: #FF3B30;
+    --c6: #00BCD4;
+    --c7: #8E24AA;
+    --c8: #E91E8C;
+  }
+  html, body { height: 100%; overflow: hidden; font-family: 'Barlow', sans-serif; background: var(--navy); }
+
+  /* ===== NAV ===== */
+  #nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(5,4,106,0.97); backdrop-filter: blur(8px);
+    display: flex; align-items: center; gap: 6px;
+    padding: 8px 12px; border-bottom: 2px solid rgba(241,196,5,0.3);
+    overflow-x: auto; white-space: nowrap;
+  }
+  #nav::-webkit-scrollbar { display: none; }
+  .nav-back { background: none; border: none; color: var(--yellow); font-size: 20px; cursor: pointer; flex-shrink: 0; padding: 4px 8px; }
+  .nav-pill {
+    padding: 5px 14px; border-radius: 100px; border: 2px solid rgba(255,255,255,0.2);
+    background: transparent; color: white; font-size: 12px; font-weight: 700;
+    cursor: pointer; transition: all 0.2s; white-space: nowrap; flex-shrink: 0;
+    font-family: 'Barlow', sans-serif;
+  }
+  .nav-pill.active { background: var(--yellow); color: var(--navy); border-color: var(--yellow); }
+  .nav-pill:hover:not(.active) { background: rgba(255,255,255,0.1); }
+  .nav-next { margin-left: auto; background: var(--yellow); border: none; color: var(--navy); font-size: 20px; cursor: pointer; flex-shrink: 0; padding: 4px 10px; border-radius: 8px; font-weight: 900; }
+
+  /* ===== SLIDES ===== */
+  #slides-wrap { position: fixed; top: 0; left: 0; right: 0; bottom: 0; }
+  .slide {
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    display: none; flex-direction: column;
+    background: var(--navy); color: white;
+  }
+  .slide.active { display: flex; }
+
+  /* ===== COVER ===== */
+  #slide-0 { position: relative; }
+  .cover-hero {
+    flex: 1; position: relative; overflow: hidden;
+    max-height: calc(100vh - 130px);
+  }
+  .cover-hero img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+  .cover-hero-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to bottom, rgba(5,4,106,0.55) 0%, rgba(5,4,106,0.1) 50%, rgba(5,4,106,0.0) 100%);
+  }
+  .cover-title {
+    position: absolute; top: 18px; left: 24px;
+  }
+  .cover-title h1 {
+    font-family: 'Playfair Display', serif; font-size: 52px; font-weight: 900;
+    color: white; line-height: 1; text-shadow: 0 2px 12px rgba(0,0,0,0.5);
+  }
+  .cover-title h1 span { color: var(--yellow); }
+  .cover-meta {
+    font-size: 13px; font-weight: 700; color: rgba(255,255,255,0.85);
+    margin-top: 4px; letter-spacing: 0.5px;
+    text-shadow: 0 1px 6px rgba(0,0,0,0.5);
+  }
+  .cover-buttons {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 8px; padding: 10px 12px; background: rgba(5,4,106,0.95);
+  }
+  .cover-btn {
+    border: none; border-radius: 16px; padding: 14px 10px;
+    cursor: pointer; text-align: center; transition: all 0.2s;
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+  }
+  .cover-btn:hover { transform: scale(1.04); filter: brightness(1.1); }
+  .cover-btn-name { font-size: 13px; font-weight: 900; color: white; line-height: 1.2; }
+  .cover-btn-sub { font-size: 10px; font-weight: 600; color: rgba(255,255,255,0.8); }
+
+  /* ===== SECTION HEADER ===== */
+  .section-header {
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 20px; flex-shrink: 0;
+    border-bottom: 2px solid rgba(255,255,255,0.1);
+  }
+  .sh-tag {
+    font-family: 'Space Mono', monospace; font-size: 10px; font-weight: 700;
+    padding: 4px 10px; border-radius: 100px; color: var(--navy);
+    text-transform: uppercase; letter-spacing: 1px; flex-shrink: 0;
+  }
+  .sh-title {
+    font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700;
+    color: white; flex: 1;
+  }
+  .sh-book {
+    font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.5);
+    text-align: right; flex-shrink: 0;
+  }
+  .sh-counter {
+    font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.4);
+    flex-shrink: 0;
+  }
+
+  /* ===== SLIDE CONTENT ===== */
+  .slide-content {
+    flex: 1; overflow: hidden; display: flex; flex-direction: column;
+    padding: 16px 20px; gap: 12px; min-height: 0;
+  }
+
+  /* ===== INSTRUCTION BOX ===== */
+  .instruction {
+    font-size: 15px; line-height: 1.5; color: rgba(255,255,255,0.85);
+    flex-shrink: 0;
+  }
+  .instruction strong { color: var(--yellow); }
+  .instruction em { color: #7FDBFF; font-style: normal; font-weight: 700; }
+
+  /* ===== MEMORY MESS ===== */
+  .mess-layout {
+    flex: 1; display: flex; flex-direction: column; gap: 12px; min-height: 0;
+  }
+  .mess-image-area {
+    flex: 1; position: relative; border-radius: 16px; overflow: hidden; min-height: 0;
+  }
+  .mess-image-area img {
+    width: 100%; height: 100%; object-fit: cover; border-radius: 16px;
+    transition: opacity 0.4s;
+  }
+  .mess-timer-overlay {
+    position: absolute; top: 12px; right: 12px;
+    background: rgba(5,4,106,0.85); border-radius: 12px;
+    padding: 8px 16px; font-size: 28px; font-weight: 900; color: var(--yellow);
+    font-family: 'Space Mono', monospace;
+  }
+  .mess-controls {
+    display: flex; gap: 10px; align-items: center; flex-shrink: 0; flex-wrap: wrap;
+  }
+  .btn-pill { padding: 10px 22px; border-radius: 100px; border: none; cursor: pointer; font-size: 14px; font-weight: 800; transition: all 0.2s; font-family: 'Barlow', sans-serif; }
+  .btn-yellow { background: var(--yellow); color: var(--navy); }
+  .btn-yellow:hover { background: #d4a800; }
+  .btn-outline { background: transparent; border: 2px solid rgba(255,255,255,0.3); color: white; }
+  .btn-outline:hover { background: rgba(255,255,255,0.1); }
+  .btn-green { background: #00C853; color: white; }
+  .btn-red { background: #FF3B30; color: white; }
+  .mess-counter-label { font-size: 14px; font-weight: 700; color: rgba(255,255,255,0.6); margin-left: auto; }
+  .mess-answers {
+    background: rgba(255,255,255,0.07); border-radius: 12px;
+    padding: 12px 16px; flex-shrink: 0;
+  }
+  .mess-answers-title { font-size: 12px; font-weight: 700; color: var(--yellow); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px; }
+  .mess-answer-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .answer-chip {
+    background: rgba(255,255,255,0.1); border-radius: 100px;
+    padding: 6px 14px; font-size: 13px; font-weight: 600; color: white;
+    cursor: pointer; transition: all 0.2s; border: 2px solid transparent;
+  }
+  .answer-chip.correct { background: rgba(0,200,83,0.25); border-color: #00C853; color: #00C853; }
+  .answer-chip.wrong { background: rgba(255,59,48,0.2); border-color: #FF3B30; color: #FF3B30; }
+
+  /* ===== VOCAB REQUESTS ===== */
+  .requests-grid {
+    flex: 1; display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 12px; min-height: 0;
+  }
+  .request-card {
+    border-radius: 16px; padding: 18px 16px;
+    display: flex; flex-direction: column; justify-content: center; gap: 8px;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .request-card:hover { transform: scale(1.02); }
+  .request-card .rc-label { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; opacity: 0.7; }
+  .request-card .rc-phrase { font-size: 18px; font-weight: 900; line-height: 1.3; }
+  .request-card .rc-intonation { font-size: 12px; font-weight: 600; opacity: 0.8; font-style: italic; }
+
+  /* ===== SCENARIOS ===== */
+  .scenarios-layout {
+    flex: 1; display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 12px; min-height: 0;
+  }
+  .scenario-card {
+    border-radius: 16px; overflow: hidden; position: relative;
+    display: flex; flex-direction: column; cursor: pointer;
+    transition: all 0.2s;
+  }
+  .scenario-card:hover { transform: scale(1.02); }
+  .scenario-card img { width: 100%; flex: 1; object-fit: cover; min-height: 0; }
+  .scenario-footer {
+    background: rgba(5,4,106,0.92); padding: 12px 14px;
+    flex-shrink: 0;
+  }
+  .scenario-num { font-size: 10px; font-weight: 800; color: var(--yellow); text-transform: uppercase; letter-spacing: 1px; }
+  .scenario-desc { font-size: 14px; font-weight: 700; color: white; margin-top: 2px; line-height: 1.3; }
+  .scenario-answer {
+    font-size: 13px; font-weight: 700; color: #00C853;
+    margin-top: 6px; opacity: 0; transition: opacity 0.3s;
+    font-style: italic;
+  }
+  .scenario-card.revealed .scenario-answer { opacity: 1; }
+  .scenario-card .scenario-reveal-btn {
+    margin-top: 6px; background: var(--yellow); color: var(--navy);
+    border: none; border-radius: 100px; padding: 4px 12px;
+    font-size: 11px; font-weight: 800; cursor: pointer;
+  }
+
+  /* ===== GRAMMAR COULD vs CAN ===== */
+  .grammar-layout {
+    flex: 1; display: flex; flex-direction: column; gap: 14px; min-height: 0;
+  }
+  .grammar-title {
+    font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 900;
+    color: var(--yellow); text-align: center; flex-shrink: 0;
+  }
+  .grammar-cols {
+    flex: 1; display: grid; grid-template-columns: 1fr 1fr;
+    gap: 16px; min-height: 0;
+  }
+  .grammar-col {
+    border-radius: 16px; padding: 18px 20px;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .grammar-col-title {
+    font-size: 18px; font-weight: 900; text-transform: uppercase;
+    letter-spacing: 1px; display: flex; align-items: center; gap: 8px;
+  }
+  .grammar-col-subtitle { font-size: 15px; font-weight: 600; opacity: 0.75; margin-top: -6px; }
+  .grammar-example {
+    background: rgba(255,255,255,0.1); border-radius: 10px;
+    padding: 14px 18px; font-size: 20px; font-weight: 700; line-height: 1.4;
+  }
+  .grammar-example span { color: var(--yellow); }
+  .grammar-note {
+    margin-top: auto; background: rgba(241,196,5,0.15); border-radius: 10px;
+    padding: 12px 16px; font-size: 15px; font-weight: 600; color: var(--yellow);
+    border-left: 4px solid var(--yellow);
+  }
+  .grammar-past-box {
+    background: rgba(127,219,255,0.1); border-radius: 16px;
+    padding: 18px 22px; flex-shrink: 0;
+    border: 2px solid rgba(127,219,255,0.4);
+  }
+  .grammar-past-title { font-size: 18px; font-weight: 900; color: #7FDBFF; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 1px; }
+  .grammar-past-examples { display: flex; gap: 14px; flex-wrap: wrap; }
+  .grammar-past-ex {
+    background: rgba(127,219,255,0.12); border-radius: 12px;
+    padding: 12px 18px; font-size: 18px; font-weight: 700; color: white;
+    border-left: 4px solid #7FDBFF; flex: 1;
+  }
+  .grammar-past-ex span { color: #7FDBFF; }
+
+  /* ===== ERRAND SIMPLE ===== */
+  .errand-simple-layout {
+    flex: 1; display: flex; flex-direction: column; gap: 20px; min-height: 0;
+  }
+  .errand-how-box {
+    background: rgba(255,255,255,0.07); border-radius: 18px;
+    padding: 22px 28px; display: flex; flex-direction: column; gap: 14px;
+  }
+  .errand-how-title {
+    font-size: 16px; font-weight: 900; color: var(--yellow);
+    text-transform: uppercase; letter-spacing: 1px;
+  }
+  .errand-how-step {
+    font-size: 20px; font-weight: 700; color: white; line-height: 1.4;
+    display: flex; align-items: flex-start; gap: 14px;
+  }
+  .errand-step-num {
+    background: var(--yellow); color: var(--navy);
+    border-radius: 50%; width: 30px; height: 30px; min-width: 30px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px; font-weight: 900; flex-shrink: 0;
+  }
+  .errand-structure-box {
+    background: rgba(127,219,255,0.08); border: 2px solid rgba(127,219,255,0.3);
+    border-radius: 18px; padding: 20px 28px;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .errand-struct-title {
+    font-size: 15px; font-weight: 900; color: #7FDBFF;
+    text-transform: uppercase; letter-spacing: 1px;
+  }
+  .errand-struct-row {
+    font-size: 20px; font-weight: 700; color: white; line-height: 1.4;
+  }
+  .errand-fired-display {
+    background: #FF3B30; border-radius: 18px;
+    padding: 22px 28px; font-size: 32px; font-weight: 900;
+    color: white; text-align: center; animation: pulse 0.5s infinite alternate;
+  }
+  @keyframes pulse { from { opacity: 1; } to { opacity: 0.7; } }
+
+  /* ===== ROULETTE ===== */
+  .roulette-layout {
+    flex: 1; display: flex; gap: 20px; min-height: 0;
+  }
+  .roulette-left {
+    flex: 1; display: flex; flex-direction: column; align-items: center;
+    justify-content: center; gap: 16px;
+  }
+  .roulette-wheel-wrap {
+    position: relative; width: 340px; height: 340px; flex-shrink: 0;
+  }
+  .roulette-canvas { border-radius: 50%; }
+  .roulette-pointer {
+    position: absolute; top: -18px; left: 50%; transform: translateX(-50%);
+    font-size: 28px; line-height: 1;
+  }
+  .roulette-result {
+    text-align: center; min-height: 60px;
+  }
+  .roulette-result-name {
+    font-size: 28px; font-weight: 900; color: var(--yellow);
+    font-family: 'Playfair Display', serif;
+  }
+  .roulette-result-formality {
+    font-size: 14px; font-weight: 700; color: rgba(255,255,255,0.7);
+    margin-top: 2px;
+  }
+  .roulette-right {
+    width: 340px; display: flex; flex-direction: column; gap: 10px; flex-shrink: 0;
+  }
+  .roulette-problem-box {
+    background: rgba(255,255,255,0.07); border-radius: 14px;
+    padding: 14px 16px;
+  }
+  .roulette-problem-label { font-size: 11px; font-weight: 800; color: var(--yellow); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+  .roulette-problem-text { font-size: 20px; font-weight: 800; color: white; line-height: 1.3; }
+  .roulette-problems-list { display: flex; flex-direction: column; gap: 6px; flex: 1; overflow-y: auto; }
+  .roulette-prob-item {
+    background: rgba(255,255,255,0.06); border-radius: 10px;
+    padding: 8px 14px; font-size: 14px; font-weight: 700; color: rgba(255,255,255,0.8);
+    cursor: pointer; transition: all 0.2s; border: 2px solid transparent;
+  }
+  .roulette-prob-item:hover { background: rgba(255,255,255,0.12); }
+  .roulette-prob-item.selected { border-color: var(--yellow); color: var(--yellow); background: rgba(241,196,5,0.1); }
+
+  /* ===== INVITATION CHAIN ===== */
+  .invitation-layout {
+    flex: 1; display: flex; gap: 16px; min-height: 0;
+  }
+  .invitation-left {
+    flex: 1; display: flex; flex-direction: column; gap: 10px; min-height: 0;
+  }
+  .expressions-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px; flex-shrink: 0;
+  }
+  .expr-card {
+    border-radius: 12px; padding: 12px 14px;
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .expr-type { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; opacity: 0.7; }
+  .expr-phrase { font-size: 15px; font-weight: 800; color: white; line-height: 1.3; }
+  .invitation-chain-box {
+    flex: 1; background: rgba(255,255,255,0.06); border-radius: 14px;
+    padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; min-height: 0;
+    overflow-y: auto;
+  }
+  .chain-title { font-size: 12px; font-weight: 800; color: var(--yellow); text-transform: uppercase; letter-spacing: 1px; flex-shrink: 0; }
+  .chain-example {
+    background: rgba(255,255,255,0.08); border-radius: 10px;
+    padding: 10px 14px; font-size: 14px; font-weight: 700; line-height: 1.5;
+  }
+  .chain-example span { color: var(--yellow); }
+  .chain-example em { color: #7FDBFF; font-style: normal; }
+  .invitation-right {
+    width: 280px; flex-shrink: 0; display: flex; flex-direction: column; gap: 10px;
+  }
+  .structure-box {
+    background: rgba(255,255,255,0.07); border-radius: 14px; padding: 14px 16px;
+    flex: 1;
+  }
+  .structure-title { font-size: 12px; font-weight: 800; color: #7FDBFF; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; }
+  .structure-row {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .structure-row:last-child { border-bottom: none; }
+  .structure-label { font-size: 11px; font-weight: 800; color: var(--yellow); width: 60px; flex-shrink: 0; }
+  .structure-text { font-size: 13px; font-weight: 700; color: rgba(255,255,255,0.85); line-height: 1.4; }
+
+  /* ===== ERRAND BOY ===== */
+  .errand-layout {
+    flex: 1; display: flex; flex-direction: column; gap: 14px; min-height: 0;
+  }
+  .errand-chain-display {
+    flex: 1; background: rgba(255,255,255,0.06); border-radius: 16px;
+    padding: 18px 20px; display: flex; flex-direction: column; gap: 10px;
+    overflow-y: auto; min-height: 0;
+  }
+  .errand-chain-title { font-size: 12px; font-weight: 800; color: var(--yellow); text-transform: uppercase; letter-spacing: 1px; flex-shrink: 0; }
+  .errand-item {
+    background: rgba(255,255,255,0.08); border-radius: 10px;
+    padding: 10px 14px; font-size: 16px; font-weight: 700; color: white;
+    animation: fadeIn 0.3s ease;
+  }
+  .errand-item span { color: var(--yellow); }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  .errand-fired {
+    text-align: center; font-size: 32px; font-weight: 900;
+    color: #FF3B30; display: none; padding: 10px;
+    animation: shake 0.5s ease;
+  }
+  @keyframes shake { 0%,100%{transform:translateX(0)} 20%{transform:translateX(-8px)} 40%{transform:translateX(8px)} 60%{transform:translateX(-6px)} 80%{transform:translateX(6px)} }
+  .errand-items-bank {
+    display: flex; flex-wrap: wrap; gap: 8px; flex-shrink: 0;
+  }
+  .errand-bank-item {
+    background: rgba(255,255,255,0.1); border-radius: 100px;
+    padding: 8px 16px; font-size: 14px; font-weight: 700; color: white;
+    cursor: pointer; transition: all 0.2s; border: 2px solid transparent;
+  }
+  .errand-bank-item:hover { background: rgba(241,196,5,0.2); border-color: var(--yellow); }
+  .errand-bank-item.used { opacity: 0.4; pointer-events: none; }
+
+  /* ===== EXIT TICKET ===== */
+  .exit-layout {
+    flex: 1; display: flex; gap: 16px; min-height: 0;
+  }
+  .exit-left {
+    flex: 1; display: flex; flex-direction: column; gap: 12px; min-height: 0;
+  }
+  .exit-invitations {
+    flex: 1; display: grid; grid-template-columns: repeat(2, 1fr);
+    gap: 10px; min-height: 0; overflow-y: auto;
+  }
+  .exit-inv-card {
+    border-radius: 14px; padding: 14px 16px;
+    display: flex; flex-direction: column; gap: 6px;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .exit-inv-card:hover { transform: scale(1.02); }
+  .exit-inv-type { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; opacity: 0.7; }
+  .exit-inv-text { font-size: 15px; font-weight: 800; color: white; line-height: 1.3; }
+  .exit-inv-answer {
+    font-size: 13px; font-weight: 700; color: #00C853;
+    opacity: 0; transition: opacity 0.3s; font-style: italic;
+  }
+  .exit-inv-card.revealed .exit-inv-answer { opacity: 1; }
+  .exit-right {
+    width: 280px; flex-shrink: 0; display: flex; flex-direction: column; gap: 10px;
+  }
+  .exit-responses-box {
+    background: rgba(255,255,255,0.07); border-radius: 14px;
+    padding: 14px 16px; flex: 1;
+  }
+  .exit-responses-title { font-size: 12px; font-weight: 800; color: var(--yellow); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; }
+  .exit-response-item {
+    padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.08);
+    font-size: 14px; font-weight: 700; color: rgba(255,255,255,0.85); line-height: 1.4;
+  }
+  .exit-response-item:last-child { border-bottom: none; }
+  .exit-response-item span { color: var(--yellow); }
+
+  /* ===== HOMEWORK ===== */
+  .hw-layout {
+    flex: 1; display: flex; flex-direction: column; gap: 14px; min-height: 0;
+  }
+  .hw-title {
+    font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 900;
+    color: var(--yellow); text-align: center; flex-shrink: 0;
+  }
+  .hw-cards {
+    flex: 1; display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 14px; min-height: 0;
+  }
+  .hw-card {
+    border-radius: 18px; padding: 22px 20px;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .hw-card-page { font-size: 32px; font-weight: 900; color: white; }
+  .hw-card-page span { font-size: 14px; font-weight: 700; opacity: 0.7; display: block; }
+  .hw-card-exercises { font-size: 15px; font-weight: 700; color: rgba(255,255,255,0.85); line-height: 1.5; }
+  .hw-card-note { font-size: 12px; font-weight: 600; color: rgba(255,255,255,0.6); margin-top: auto; font-style: italic; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav" style="display:none;">
+  <button class="nav-back" onclick="goSlide(0)">◀</button>
+  <button class="nav-pill" onclick="goSlide(0)">Cover</button>
+  <button class="nav-pill" onclick="goSlide(1)">Warm-up</button>
+  <button class="nav-pill" onclick="goSlide(2)">Requests</button>
+  <button class="nav-pill" onclick="goSlide(3)">Scenarios</button>
+  <button class="nav-pill" onclick="goSlide(4)">Grammar</button>
+  <button class="nav-pill" onclick="goSlide(5)">Roulette</button>
+  <button class="nav-pill" onclick="goSlide(6)">Invitations</button>
+  <button class="nav-pill" onclick="goSlide(7)">Errand</button>
+  <button class="nav-pill" onclick="goSlide(8)">Exit Ticket</button>
+  <button class="nav-pill" onclick="goSlide(9)">Homework</button>
+  <button class="nav-next" onclick="nextSlide()">▶</button>
+</nav>
+
+<!-- SLIDES WRAPPER -->
+<div id="slides-wrap">
+
+  <!-- SLIDE 0: COVER -->
+  <div class="slide active" id="slide-0">
+    <div class="cover-hero">
+      <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663634713668/mYXVREcuHJCdjdQd.jpg" alt="Cover">
+      <div class="cover-hero-overlay"></div>
+      <div class="cover-title">
+        <h1>Session <span>3</span></h1>
+        <div class="cover-meta">WE GO · Seniors · Level 3 · Unit 1 · Polite Requests · 60 min</div>
+      </div>
+    </div>
+    <div class="cover-buttons">
+      <button class="cover-btn" style="background:var(--c1);" onclick="goSlide(1)">
+        <div class="cover-btn-name">Warm-up</div>
+        <div class="cover-btn-sub">Memory Mess</div>
+      </button>
+      <button class="cover-btn" style="background:var(--c2);" onclick="goSlide(2)">
+        <div class="cover-btn-name">Requests</div>
+        <div class="cover-btn-sub">Could you please…?</div>
+      </button>
+      <button class="cover-btn" style="background:var(--c3); color:var(--navy);" onclick="goSlide(3)">
+        <div class="cover-btn-name" style="color:var(--navy);">Scenarios</div>
+        <div class="cover-btn-sub" style="color:rgba(5,4,106,0.7);">Real-Life</div>
+      </button>
+      <button class="cover-btn" style="background:var(--c4);" onclick="goSlide(4)">
+        <div class="cover-btn-name">Grammar</div>
+        <div class="cover-btn-sub">Could vs. Can</div>
+      </button>
+      <button class="cover-btn" style="background:var(--c5);" onclick="goSlide(5)">
+        <div class="cover-btn-name">Roulette</div>
+        <div class="cover-btn-sub">Favor Roulette</div>
+      </button>
+      <button class="cover-btn" style="background:var(--c6);" onclick="goSlide(6)">
+        <div class="cover-btn-name">Invitations</div>
+        <div class="cover-btn-sub">Accept & Decline</div>
+      </button>
+      <button class="cover-btn" style="background:var(--c7);" onclick="goSlide(7)">
+        <div class="cover-btn-name">Errand</div>
+        <div class="cover-btn-sub">Memory Chain</div>
+      </button>
+      <button class="cover-btn" style="background:var(--c8);" onclick="goSlide(8)">
+        <div class="cover-btn-name">Exit Ticket</div>
+        <div class="cover-btn-sub">Final Invitation</div>
+      </button>
+    </div>
+  </div>
+
+  <!-- SLIDE 1: WARM-UP — THE MEMORY MESS -->
+  <div class="slide" id="slide-1" style="padding-top:52px;">
+    <div class="section-header">
+      <span class="sh-tag" style="background:var(--c1);">Warm-up</span>
+      <span class="sh-title">The Memory Mess</span>
+      <span class="sh-book">Book Page: None</span>
+      <span class="sh-counter">1 / 10</span>
+    </div>
+    <div class="slide-content">
+      <div class="instruction">
+        Project each image for <strong>20 seconds</strong>. Remove it. Students recall the problems using <em>Too + Adjective + Can't</em>.
+      </div>
+      <div class="mess-layout">
+        <div class="mess-image-area">
+          <img id="messImg" src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663634713668/KJDDHocEYFtyYRRM.jpg" alt="Messy room">
+          <div class="mess-timer-overlay" id="messTimer">20</div>
+        </div>
+        <div class="mess-controls">
+          <button class="btn-pill btn-yellow" onclick="startMessTimer()">▶ Start 20s</button>
+          <button class="btn-pill btn-outline" onclick="nextMessImage()">Next Image →</button>
+          <button class="btn-pill btn-outline" onclick="toggleMessImage()">Hide / Show</button>
+          <span class="mess-counter-label" id="messImgCounter">Image 1 / 3</span>
+        </div>
+        <div class="mess-answers">
+          <div class="mess-answers-title">Sample Answers — tap to check</div>
+          <div class="mess-answer-chips" id="messAnswers"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 2: VOCAB — REQUESTS -->
+  <div class="slide" id="slide-2" style="padding-top:52px;">
+    <div class="section-header">
+      <span class="sh-tag" style="background:var(--c2);">Vocabulary</span>
+      <span class="sh-title">Could you please…? — Polite Requests</span>
+      <span class="sh-book">Book Page 9</span>
+      <span class="sh-counter">2 / 10</span>
+    </div>
+    <div class="slide-content">
+      <div class="instruction">
+        Model each request with <strong>rising intonation ↗</strong>. Students repeat with microphones off. Focus on the polite tone.
+      </div>
+      <div class="requests-grid" id="requestsGrid"></div>
+    </div>
+  </div>
+
+  <!-- SLIDE 3: VOCAB PRACTICE — REAL-LIFE SCENARIOS -->
+  <div class="slide" id="slide-3" style="padding-top:52px;">
+    <div class="section-header">
+      <span class="sh-tag" style="background:var(--c3); color:var(--navy);">Vocab Practice</span>
+      <span class="sh-title">Real-Life Scenarios</span>
+      <span class="sh-book">Book Page 9</span>
+      <span class="sh-counter">3 / 10</span>
+    </div>
+    <div class="slide-content">
+      <div class="instruction">
+        Call on a student. They must formulate the <strong>polite request</strong> for each situation. Tap the card to reveal the answer.
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-shrink:0;">
+        <span style="font-size:13px;font-weight:800;color:var(--yellow);text-transform:uppercase;letter-spacing:1px;" id="scenarioSetLabel">Set 1 of 2</span>
+        <button class="btn-pill btn-yellow" onclick="toggleScenarioSet()" style="font-size:13px;padding:8px 20px;">Next Set ▶</button>
+      </div>
+      <div class="scenarios-layout" id="scenarioSet1">
+        <div class="scenario-card" onclick="revealScenario(this)">
+          <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663634713668/hOufvQdLCmVpnhIb.jpg" alt="Restaurant">
+          <div class="scenario-footer">
+            <div class="scenario-num">Scenario 1</div>
+            <div class="scenario-desc">You are at a restaurant and your fork fell on the floor.</div>
+            <div class="scenario-answer">"Could you please bring me a new fork?"</div>
+          </div>
+        </div>
+        <div class="scenario-card" onclick="revealScenario(this)">
+          <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663634713668/PZhKtqFgiQoVmBWJ.jpg" alt="Heavy bags">
+          <div class="scenario-footer">
+            <div class="scenario-num">Scenario 2</div>
+            <div class="scenario-desc">You are carrying 5 very heavy bags and your friend is watching.</div>
+            <div class="scenario-answer">"Could you please help me with these bags?"</div>
+          </div>
+        </div>
+        <div class="scenario-card" onclick="revealScenario(this)">
+          <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663634713668/CGVuckgqXyvmupRt.jpg" alt="Need a pen">
+          <div class="scenario-footer">
+            <div class="scenario-num">Scenario 3</div>
+            <div class="scenario-desc">You need to sign an important document but have no pen.</div>
+            <div class="scenario-answer">"Could you please lend me a pen?"</div>
+          </div>
+        </div>
+      </div>
+      <div class="scenarios-layout" id="scenarioSet2" style="display:none;">
+        <div class="scenario-card" onclick="revealScenario(this)">
+          <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663634713668/QAKCAJVGRFXknKXT.jpg" alt="Cold meeting">
+          <div class="scenario-footer">
+            <div class="scenario-num">Scenario 4</div>
+            <div class="scenario-desc">You are in a meeting and it's very cold in the room.</div>
+            <div class="scenario-answer">"Could you please turn up the heat?" / "Could you please close the window?"</div>
+          </div>
+        </div>
+        <div class="scenario-card" onclick="revealScenario(this)">
+          <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663634713668/sezRjimSjYlVtewd.jpg" alt="Airport">
+          <div class="scenario-footer">
+            <div class="scenario-num">Scenario 5</div>
+            <div class="scenario-desc">You are at the airport and can't find your gate. You see an employee.</div>
+            <div class="scenario-answer">"Could you please help me find gate B12?"</div>
+          </div>
+        </div>
+        <div class="scenario-card" onclick="revealScenario(this)">
+          <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663634713668/LGHWwOIBwcUAWLnc.jpg" alt="Phone charger">
+          <div class="scenario-footer">
+            <div class="scenario-num">Scenario 6</div>
+            <div class="scenario-desc">You are at a friend's house and your phone is about to die.</div>
+            <div class="scenario-answer">"Could you please lend me your charger?"</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 4: GRAMMAR — COULD vs CAN -->
+  <div class="slide" id="slide-4" style="padding-top:52px;">
+    <div class="section-header">
+      <span class="sh-tag" style="background:var(--c4);">Grammar</span>
+      <span class="sh-title">Could vs. Can + Past Abilities</span>
+      <span class="sh-book">Book Page 10</span>
+      <span class="sh-counter">4 / 10</span>
+    </div>
+    <div class="slide-content">
+      <div class="grammar-layout">
+        <div class="grammar-title">Could vs. Can</div>
+        <div class="grammar-cols">
+          <div class="grammar-col" style="background:rgba(0,87,255,0.15); border:2px solid rgba(0,87,255,0.4);">
+            <div class="grammar-col-title" style="color:#7FDBFF;">🤝 CAN <span style="font-size:13px;font-weight:600;color:rgba(255,255,255,0.6);">Informal / Friends</span></div>
+            <div class="grammar-col-subtitle">Use with friends, family, classmates</div>
+            <div class="grammar-example">Can you <span>pass me the salt</span>?</div>
+            <div class="grammar-example">Can you <span>help me</span>?</div>
+            <div class="grammar-example">Can you <span>lend me 10 dollars</span>?</div>
+            <div class="grammar-note">💡 Friendly, casual, relaxed tone</div>
+          </div>
+          <div class="grammar-col" style="background:rgba(123,47,190,0.15); border:2px solid rgba(123,47,190,0.4);">
+            <div class="grammar-col-title" style="color:#CE93D8;">👔 COULD <span style="font-size:13px;font-weight:600;color:rgba(255,255,255,0.6);">Formal / Polite</span></div>
+            <div class="grammar-col-subtitle">Use with bosses, strangers, authorities</div>
+            <div class="grammar-example">Could you please <span>pass me the salt</span>?</div>
+            <div class="grammar-example">Could you please <span>help me</span>?</div>
+            <div class="grammar-example">Could you please <span>lend me 10 dollars</span>?</div>
+            <div class="grammar-note">💡 Polite, respectful, professional tone</div>
+          </div>
+        </div>
+        <div class="grammar-past-box">
+          <div class="grammar-past-title">⏪ COULD = Past of CAN (for abilities)</div>
+          <div class="grammar-past-examples">
+            <div class="grammar-past-ex">Now I <span>can</span> run fast, but as a baby I <span>couldn't</span>.</div>
+            <div class="grammar-past-ex">Mozart <span>could</span> play the piano at age 3.</div>
+            <div class="grammar-past-ex">She <span>couldn't</span> speak English last year.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 5: GRAM PRACTICE 1 — FAVOR ROULETTE -->
+  <div class="slide" id="slide-5" style="padding-top:52px;">
+    <div class="section-header">
+      <span class="sh-tag" style="background:var(--c5);">Gram Practice 1</span>
+      <span class="sh-title">The Favor Roulette</span>
+      <span class="sh-book">Book Page 10</span>
+      <span class="sh-counter">5 / 10</span>
+    </div>
+    <div class="slide-content">
+      <div class="roulette-layout">
+        <div class="roulette-left">
+          <div class="roulette-wheel-wrap">
+            <div class="roulette-pointer">▼</div>
+            <canvas id="rouletteCanvas" class="roulette-canvas" width="340" height="340"></canvas>
+          </div>
+          <button class="btn-pill btn-yellow" onclick="spinRoulette()" id="spinBtn" style="font-size:18px;padding:14px 36px;">🎰 Spin!</button>
+        </div>
+        <div class="roulette-right">
+          <div id="rouletteResultBox" style="background:rgba(255,255,255,0.08);border-radius:18px;padding:20px 24px;flex-shrink:0;min-height:80px;display:flex;flex-direction:column;gap:6px;">
+            <div style="font-size:13px;font-weight:800;color:var(--yellow);text-transform:uppercase;letter-spacing:1px;">Who are you talking to?</div>
+            <div class="roulette-result-name" id="rouletteResult" style="font-size:32px;">—</div>
+            <div class="roulette-result-formality" id="rouletteFormality" style="font-size:16px;"></div>
+          </div>
+          <div id="rouletteProblemBox" style="background:rgba(241,196,5,0.12);border:2px solid rgba(241,196,5,0.4);border-radius:18px;padding:20px 24px;flex:1;display:flex;flex-direction:column;gap:10px;">
+            <div style="font-size:13px;font-weight:800;color:var(--yellow);text-transform:uppercase;letter-spacing:1px;">The Situation:</div>
+            <div id="rouletteProblem" style="font-size:26px;font-weight:800;color:white;line-height:1.3;">Spin the wheel to get a situation!</div>
+            <button class="btn-pill" onclick="nextProblem()" id="nextProbBtn" style="background:rgba(255,255,255,0.15);color:white;font-size:15px;padding:10px 24px;margin-top:auto;align-self:flex-start;">Next Situation 🔀</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 6: GRAM PRACTICE 2 — INVITATION CHAIN -->
+  <div class="slide" id="slide-6" style="padding-top:52px;">
+    <div class="section-header">
+      <span class="sh-tag" style="background:var(--c6);">Gram Practice 2</span>
+      <span class="sh-title">The Invitation Chain</span>
+      <span class="sh-book">Book Pages 7–10</span>
+      <span class="sh-counter">6 / 10</span>
+    </div>
+    <div class="slide-content">
+      <div class="instruction">
+        Student A invites B. B accepts or declines. If declining, <strong>add a reason with Too + Adjective</strong>. Then B invites C, and so on.
+      </div>
+      <div class="invitation-layout">
+        <div class="invitation-left">
+          <div class="expressions-grid" id="expressionsGrid"></div>
+          <div class="invitation-chain-box">
+            <div class="chain-title">Example Chain</div>
+            <div class="chain-example">
+              <span>Ana:</span> "Can you come to the movies tonight?"<br>
+              <em>Carlos:</em> "I'd love to, but I can't. I'm too tired."<br>
+              <span>Carlos:</span> "Can you go to dinner tomorrow?"<br>
+              <em>Mia:</em> "Sounds great! Sure, why not?"
+            </div>
+          </div>
+        </div>
+        <div class="invitation-right">
+          <div class="structure-box">
+            <div class="structure-title">Structure Guide</div>
+            <div class="structure-row">
+              <div class="structure-label">INVITE</div>
+              <div class="structure-text">Can you [activity]?</div>
+            </div>
+            <div class="structure-row">
+              <div class="structure-label">ACCEPT</div>
+              <div class="structure-text">I'd love to! / Sounds great! / Sure, why not?</div>
+            </div>
+            <div class="structure-row">
+              <div class="structure-label">DECLINE</div>
+              <div class="structure-text">I'd love to, but I can't. I'm too [adjective].</div>
+            </div>
+            <div class="structure-row">
+              <div class="structure-label">REASON</div>
+              <div class="structure-text">I'm too tired / busy / sick / far away…</div>
+            </div>
+            <div class="structure-row">
+              <div class="structure-label">NEXT</div>
+              <div class="structure-text">Maybe next time! / I'm sorry, I have plans.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 7: GAMIFICATION — ERRAND BOY/GIRL -->
+  <div class="slide" id="slide-7" style="padding-top:52px;">
+    <div class="section-header">
+      <span class="sh-tag" style="background:var(--c7);">Gamification</span>
+      <span class="sh-title">The Errand Boy / Girl</span>
+      <span class="sh-book">Book Pages 9–10</span>
+      <span class="sh-counter">7 / 10</span>
+    </div>
+    <div class="slide-content">
+      <div class="errand-simple-layout">
+        <div class="errand-how-box">
+          <div class="errand-how-title">How to play</div>
+          <div class="errand-how-step"><span class="errand-step-num">1</span> Student A asks: <strong>"Could you please [favor]?"</strong></div>
+          <div class="errand-how-step"><span class="errand-step-num">2</span> Student B repeats A's request + adds a new one.</div>
+          <div class="errand-how-step"><span class="errand-step-num">3</span> Each student must repeat <em>all</em> previous requests in order.</div>
+          <div class="errand-how-step"><span class="errand-step-num">4</span> Forget one? <strong style="color:#FF6B6B;">You're Fired! 🔥</strong> — New chain starts.</div>
+        </div>
+        <div class="errand-structure-box">
+          <div class="errand-struct-title">Useful Structures</div>
+          <div class="errand-struct-row"><span style="color:var(--yellow);font-weight:900;">FORMAL:</span> Could you please [verb + object]?</div>
+          <div class="errand-struct-row"><span style="color:#7FDBFF;font-weight:900;">INFORMAL:</span> Can you [verb + object]?</div>
+          <div class="errand-struct-row" style="opacity:0.7;">e.g. Could you please bring me a coffee? / Can you open the window?</div>
+        </div>
+        <div class="errand-fired-display" id="errandFiredDisplay" style="display:none;">
+          🔥 YOU'RE FIRED! 🔥 New chain starts!
+        </div>
+        <div style="display:flex;gap:16px;flex-shrink:0;">
+          <button class="btn-pill btn-yellow" onclick="showFired()" style="font-size:18px;padding:14px 36px;">🔥 You're Fired!</button>
+          <button class="btn-pill btn-outline" onclick="hideFired()" style="font-size:18px;padding:14px 36px;">🔄 Reset</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 8: EXIT TICKET — THE FINAL INVITATION -->
+  <div class="slide" id="slide-8" style="padding-top:52px;">
+    <div class="section-header">
+      <span class="sh-tag" style="background:var(--c8);">Exit Ticket</span>
+      <span class="sh-title">The Final Invitation</span>
+      <span class="sh-book">Book Pages 7–10</span>
+      <span class="sh-counter">8 / 10</span>
+    </div>
+    <div class="slide-content">
+      <div class="instruction">
+        The teacher makes a <strong>tempting or absurd invitation</strong> to each student. They must accept enthusiastically or decline politely before leaving.
+      </div>
+      <div class="exit-layout">
+        <div class="exit-left">
+          <div class="exit-invitations" id="exitInvitations"></div>
+        </div>
+        <div class="exit-right">
+          <div class="exit-responses-box">
+            <div class="exit-responses-title">Response Bank</div>
+            <div class="exit-response-item">✅ <span>Accept:</span> "I'd love to! Sounds amazing!"</div>
+            <div class="exit-response-item">✅ <span>Accept:</span> "Sure, why not? Count me in!"</div>
+            <div class="exit-response-item">❌ <span>Decline:</span> "I'd love to, but I can't."</div>
+            <div class="exit-response-item">❌ <span>Decline:</span> "I'm sorry, I have plans."</div>
+            <div class="exit-response-item">❌ <span>Decline:</span> "Maybe next time!"</div>
+            <div class="exit-response-item">❌ <span>Decline + reason:</span> "I'd love to, but I can't. It's too [adjective]!"</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 9: HOMEWORK -->
+  <div class="slide" id="slide-9" style="padding-top:52px;">
+    <div class="section-header">
+      <span class="sh-tag" style="background:#FF6B35;">Homework</span>
+      <span class="sh-title">For Next Class</span>
+      <span class="sh-book">Book Pages 9–10</span>
+      <span class="sh-counter">9 / 10</span>
+    </div>
+    <div class="slide-content">
+      <div class="hw-layout">
+        <div class="hw-title">Daily Homework</div>
+        <div class="hw-cards">
+          <div class="hw-card" style="background:rgba(0,87,255,0.2);border:2px solid rgba(0,87,255,0.4);">
+            <div class="hw-card-page">p. 9<span>Exercise A</span></div>
+            <div class="hw-card-exercises">Match the problems with the correct polite requests.</div>
+            <div class="hw-card-note">Focus on choosing the right request for each situation.</div>
+          </div>
+          <div class="hw-card" style="background:rgba(123,47,190,0.2);border:2px solid rgba(123,47,190,0.4);">
+            <div class="hw-card-page">p. 10<span>Exercise A</span></div>
+            <div class="hw-card-exercises">Complete the polite requests using CAN or COULD.</div>
+            <div class="hw-card-note">Think about the formality of each situation.</div>
+          </div>
+          <div class="hw-card" style="background:rgba(233,30,140,0.2);border:2px solid rgba(233,30,140,0.4);">
+            <div class="hw-card-page">p. 10<span>Exercise B</span></div>
+            <div class="hw-card-exercises">Match the columns — requests with their correct responses.</div>
+            <div class="hw-card-note">Review accepting and declining expressions.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /slides-wrap -->
+
+<script>
+// ===== NAVIGATION =====
+let currentSlide = 0;
+const totalSlides = 10;
+
+function goSlide(n) {
+  document.getElementById('slide-' + currentSlide).classList.remove('active');
+  currentSlide = n;
+  document.getElementById('slide-' + n).classList.add('active');
+  const nav = document.getElementById('nav');
+  nav.style.display = n === 0 ? 'none' : 'flex';
+  document.querySelectorAll('.nav-pill').forEach((p, i) => p.classList.toggle('active', i === n));
+  if (n === 1) initMess();
+  if (n === 2) initRequests();
+  if (n === 5) initRoulette();
+  if (n === 6) initInvitations();
+  if (n === 7) initErrand();
+  if (n === 8) initExit();
+}
+function nextSlide() { if (currentSlide < totalSlides - 1) goSlide(currentSlide + 1); }
+
+// ===== MEMORY MESS =====
+const messImages = [
+  { url: 'https://files.manuscdn.com/user_upload_by_module/session_file/310519663634713668/KJDDHocEYFtyYRRM.jpg', label: 'Messy Room', answers: ['The music is too loud — I can\'t study!', 'The bed is too small — I can\'t sleep!', 'The room is too bright — I can\'t rest!'] },
+  { url: 'https://files.manuscdn.com/user_upload_by_module/session_file/310519663634713668/JtQEELOllDTIXXTA.jpg', label: 'Messy Kitchen', answers: ['The coffee is too hot — I can\'t drink it!', 'The bag is too heavy — I can\'t carry it!', 'The door is too tight — I can\'t open it!'] },
+  { url: 'https://files.manuscdn.com/user_upload_by_module/session_file/310519663634713668/sJigMlmexVSVdRvY.jpg', label: 'Chaotic Office', answers: ['The traffic is too bad — I can\'t drive!', 'The movie is too long — I can\'t finish it!', 'The price is too high — I can\'t buy it!'] }
+];
+let messIdx = 0, messTimer = null, messHidden = false;
+
+function initMess() {
+  renderMessAnswers();
+}
+function renderMessAnswers() {
+  const m = messImages[messIdx];
+  document.getElementById('messImg').src = m.url;
+  document.getElementById('messImgCounter').textContent = 'Image ' + (messIdx + 1) + ' / 3';
+  const c = document.getElementById('messAnswers');
+  c.innerHTML = '';
+  m.answers.forEach(a => {
+    const chip = document.createElement('div');
+    chip.className = 'answer-chip';
+    chip.textContent = a;
+    chip.onclick = () => chip.classList.toggle('correct');
+    c.appendChild(chip);
+  });
+}
+function startMessTimer() {
+  if (messTimer) clearInterval(messTimer);
+  let t = 20;
+  document.getElementById('messTimer').textContent = t;
+  document.getElementById('messImg').style.opacity = '1';
+  messHidden = false;
+  messTimer = setInterval(() => {
+    t--;
+    document.getElementById('messTimer').textContent = t;
+    if (t <= 0) {
+      clearInterval(messTimer);
+      document.getElementById('messImg').style.opacity = '0';
+      messHidden = true;
+      document.getElementById('messTimer').textContent = '⏰';
+    }
+  }, 1000);
+}
+function nextMessImage() {
+  if (messTimer) clearInterval(messTimer);
+  messIdx = (messIdx + 1) % 3;
+  document.getElementById('messTimer').textContent = '20';
+  messHidden = false;
+  renderMessAnswers();
+}
+function toggleMessImage() {
+  const img = document.getElementById('messImg');
+  messHidden = !messHidden;
+  img.style.opacity = messHidden ? '0' : '1';
+}
+
+// ===== REQUESTS =====
+const requestsData = [
+  { label: 'Daily', phrase: 'Can I borrow $50?', intonation: '↗ friendly rising tone' },
+  { label: 'Daily', phrase: 'Could you hold the door for me?', intonation: '↗ polite & natural' },
+  { label: 'Daily', phrase: 'Could you turn down the music?', intonation: '↗ soft & respectful' },
+  { label: 'Book', phrase: 'Could you open the window?', intonation: '↗ rising at the end' },
+  { label: 'Book', phrase: 'Could you close the door?', intonation: '↗ rising at the end' },
+  { label: 'Book', phrase: 'Could you turn off the light?', intonation: '↗ rising at the end' },
+  { label: 'Daily', phrase: 'Can I ask you a favor?', intonation: '↗ very polite tone' },
+  { label: 'Daily', phrase: 'Could you hand me the salt?', intonation: '↗ friendly & polite' },
+  { label: 'Daily', phrase: 'Could you help me for a second?', intonation: '↗ gentle rising tone' },
+  { label: 'Daily', phrase: 'Could you lend me your pen?', intonation: '↗ soft & polite' }
+];
+const reqColors = ['rgba(0,87,255,0.2)', 'rgba(123,47,190,0.2)', 'rgba(0,200,83,0.2)', 'rgba(255,184,0,0.2)', 'rgba(0,188,212,0.2)', 'rgba(233,30,140,0.2)', 'rgba(255,59,48,0.2)', 'rgba(142,36,170,0.2)', 'rgba(0,87,255,0.15)', 'rgba(0,200,83,0.15)'];
+const reqBorders = ['rgba(0,87,255,0.5)', 'rgba(123,47,190,0.5)', 'rgba(0,200,83,0.5)', 'rgba(255,184,0,0.5)', 'rgba(0,188,212,0.5)', 'rgba(233,30,140,0.5)', 'rgba(255,59,48,0.5)', 'rgba(142,36,170,0.5)', 'rgba(0,87,255,0.4)', 'rgba(0,200,83,0.4)'];
+
+function initRequests() {
+  const grid = document.getElementById('requestsGrid');
+  if (grid.innerHTML !== '') return;
+  requestsData.forEach((r, i) => {
+    const card = document.createElement('div');
+    card.className = 'request-card';
+    card.style.background = reqColors[i];
+    card.style.border = '2px solid ' + reqBorders[i];
+    card.innerHTML = `<div class="rc-label">${r.label}</div><div class="rc-phrase">${r.phrase}</div><div class="rc-intonation">${r.intonation}</div>`;
+    grid.appendChild(card);
+  });
+}
+
+// ===== SCENARIOS =====
+function revealScenario(card) {
+  card.classList.toggle('revealed');
+}
+
+let scenarioSetCurrent = 1;
+function toggleScenarioSet() {
+  const set1 = document.getElementById('scenarioSet1');
+  const set2 = document.getElementById('scenarioSet2');
+  const label = document.getElementById('scenarioSetLabel');
+  if (scenarioSetCurrent === 1) {
+    set1.style.display = 'none';
+    set2.style.display = 'grid';
+    label.textContent = 'Set 2 of 2';
+    scenarioSetCurrent = 2;
+  } else {
+    set2.style.display = 'none';
+    set1.style.display = 'grid';
+    label.textContent = 'Set 1 of 2';
+    scenarioSetCurrent = 1;
+  }
+}
+
+// ===== ROULETTE =====
+const roulettePersons = [
+  { name: 'Your Boss', formality: '👔 Use COULD — very formal', color: '#7B2FBE' },
+  { name: 'Your Best Friend', formality: '🤝 Use CAN — informal', color: '#00C853' },
+  { name: 'Your Mom', formality: '💛 Use CAN or COULD — warm', color: '#FFB800' },
+  { name: 'A Police Officer', formality: '👮 Use COULD — very formal', color: '#0057FF' },
+  { name: 'A Waiter', formality: '🍽️ Use COULD — polite', color: '#E91E8C' }
+];
+const rouletteProblems = [
+  'You need 10 dollars.',
+  'You need a ride to the airport.',
+  'You need someone to carry a heavy box.',
+  'You need to borrow a phone charger.',
+  'You need help with a form.',
+  'You need someone to open a jar.',
+  'You need directions to the bathroom.',
+  'You need a glass of water.'
+];
+let rouletteAngle = 0, rouletteSpinning = false;
+let lastProbIdx = -1;
+function nextProblem() {
+  let idx;
+  do { idx = Math.floor(Math.random() * rouletteProblems.length); } while (idx === lastProbIdx && rouletteProblems.length > 1);
+  lastProbIdx = idx;
+  document.getElementById('rouletteProblem').textContent = rouletteProblems[idx];
+}
+
+function initRoulette() {
+  drawRoulette(0);
+  const list = document.getElementById('rouletteProblems');
+  if (list.innerHTML !== '') return;
+  rouletteProblems.forEach(p => {
+    const item = document.createElement('div');
+    item.className = 'roulette-prob-item';
+    item.textContent = p;
+    item.onclick = () => {
+      document.querySelectorAll('.roulette-prob-item').forEach(i => i.classList.remove('selected'));
+      item.classList.add('selected');
+      document.getElementById('rouletteProblem').textContent = p;
+    };
+    list.appendChild(item);
+  });
+}
+function drawRoulette(angle) {
+  const canvas = document.getElementById('rouletteCanvas');
+  const ctx = canvas.getContext('2d');
+  const cx = 170, cy = 170, r = 165;
+  const slice = (2 * Math.PI) / roulettePersons.length;
+  ctx.clearRect(0, 0, 340, 340);
+  roulettePersons.forEach((p, i) => {
+    const start = angle + i * slice;
+    const end = start + slice;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.arc(cx, cy, r, start, end);
+    ctx.closePath();
+    ctx.fillStyle = p.color;
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,0.3)';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    // Label
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(start + slice / 2);
+    ctx.textAlign = 'right';
+    ctx.fillStyle = 'white';
+    ctx.font = 'bold 13px Barlow, sans-serif';
+    const words = p.name.split(' ');
+    words.forEach((w, wi) => {
+      ctx.fillText(w, r - 10, (wi - (words.length - 1) / 2) * 14);
+    });
+    ctx.restore();
+  });
+  // Center circle
+  ctx.beginPath();
+  ctx.arc(cx, cy, 26, 0, 2 * Math.PI);
+  ctx.fillStyle = '#05046A';
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(241,196,5,0.8)';
+  ctx.lineWidth = 3;
+  ctx.stroke();
+}
+function spinRoulette() {
+  if (rouletteSpinning) return;
+  rouletteSpinning = true;
+  document.getElementById('spinBtn').disabled = true;
+  document.getElementById('rouletteResult').textContent = '…';
+  document.getElementById('rouletteFormality').textContent = '';
+  const extraSpins = 4 + Math.random() * 4;
+  const finalAngle = rouletteAngle + extraSpins * 2 * Math.PI + Math.random() * 2 * Math.PI;
+  const duration = 3000;
+  const start = performance.now();
+  const startAngle = rouletteAngle;
+  function animate(now) {
+    const elapsed = now - start;
+    const progress = Math.min(elapsed / duration, 1);
+    const ease = 1 - Math.pow(1 - progress, 3);
+    rouletteAngle = startAngle + (finalAngle - startAngle) * ease;
+    drawRoulette(rouletteAngle);
+    if (progress < 1) {
+      requestAnimationFrame(animate);
+    } else {
+      rouletteSpinning = false;
+      document.getElementById('spinBtn').disabled = false;
+      // Determine winner (pointer at top = -π/2)
+      const slice = (2 * Math.PI) / roulettePersons.length;
+      const normalized = ((-rouletteAngle % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+      const idx = Math.floor(normalized / slice) % roulettePersons.length;
+      const winner = roulettePersons[idx];
+      document.getElementById('rouletteResult').textContent = winner.name;
+      document.getElementById('rouletteFormality').textContent = winner.formality;
+      // Auto-show a random problem
+      const randomProb = rouletteProblems[Math.floor(Math.random() * rouletteProblems.length)];
+      document.getElementById('rouletteProblem').textContent = randomProb;
+    }
+  }
+  requestAnimationFrame(animate);
+}
+
+// ===== INVITATIONS =====
+const expressionsData = [
+  { type: 'Accept ✅', phrase: "I'd love to!", color: 'rgba(0,200,83,0.2)', border: 'rgba(0,200,83,0.4)' },
+  { type: 'Accept ✅', phrase: "Sounds great!", color: 'rgba(0,200,83,0.2)', border: 'rgba(0,200,83,0.4)' },
+  { type: 'Accept ✅', phrase: "Sure, why not?", color: 'rgba(0,200,83,0.2)', border: 'rgba(0,200,83,0.4)' },
+  { type: 'Decline ❌', phrase: "I'd love to, but I can't.", color: 'rgba(255,59,48,0.2)', border: 'rgba(255,59,48,0.4)' },
+  { type: 'Decline ❌', phrase: "I'm sorry, I have plans.", color: 'rgba(255,59,48,0.2)', border: 'rgba(255,59,48,0.4)' },
+  { type: 'Decline ❌', phrase: "Maybe next time!", color: 'rgba(255,59,48,0.2)', border: 'rgba(255,59,48,0.4)' }
+];
+function initInvitations() {
+  const grid = document.getElementById('expressionsGrid');
+  if (grid.innerHTML !== '') return;
+  expressionsData.forEach(e => {
+    const card = document.createElement('div');
+    card.className = 'expr-card';
+    card.style.background = e.color;
+    card.style.border = '2px solid ' + e.border;
+    card.innerHTML = `<div class="expr-type">${e.type}</div><div class="expr-phrase">${e.phrase}</div>`;
+    grid.appendChild(card);
+  });
+}
+
+// ===== ERRAND BOY =====
+const errandItems = [
+  'pass me the salt', 'pour me some coffee', 'lend me a pen',
+  'open the window', 'close the door', 'help me carry this',
+  'pass me the water', 'turn off the light', 'bring me a napkin'
+];
+let errandChain = [];
+function initErrand() {
+  const bank = document.getElementById('errandBank');
+  if (bank.innerHTML !== '') return;
+  errandItems.forEach((item, i) => {
+    const el = document.createElement('div');
+    el.className = 'errand-bank-item';
+    el.id = 'errand-item-' + i;
+    el.textContent = item;
+    el.onclick = () => addErrandItem(item, i);
+    bank.appendChild(el);
+  });
+}
+function addErrandItem(item, idx) {
+  errandChain.push(item);
+  renderErrandChain();
+  document.getElementById('errand-item-' + idx).classList.add('used');
+}
+function renderErrandChain() {
+  const chain = document.getElementById('errandChain');
+  chain.innerHTML = '';
+  errandChain.forEach((item, i) => {
+    const el = document.createElement('div');
+    el.className = 'errand-item';
+    const parts = errandChain.slice(0, i + 1).map(it => `<span>"Could you please ${it}?"</span>`).join(' AND ');
+    el.innerHTML = `<strong>Step ${i + 1}:</strong> Could you please ${item}?` + (i > 0 ? `<br><small style="opacity:0.6">Full chain: ${parts}</small>` : '');
+    chain.appendChild(el);
+  });
+}
+function showFired() {
+  document.getElementById('errandFiredDisplay').style.display = 'block';
+}
+function hideFired() {
+  document.getElementById('errandFiredDisplay').style.display = 'none';
+}
+function errandFired() {
+  showFired();
+  setTimeout(() => hideFired(), 2000);
+}
+function resetErrand() {
+  errandChain = [];
+  document.getElementById('errandChain').innerHTML = '';
+  document.querySelectorAll('.errand-bank-item').forEach(el => el.classList.remove('used'));
+}
+
+// ===== EXIT TICKET =====
+const exitInvitationsData = [
+  { type: 'Absurd 🤪', text: 'Can you go to Paris with me tomorrow?', answer: '"I\'d love to, but I can\'t. It\'s too far!"' },
+  { type: 'Absurd 🤪', text: 'Could you lend me a million dollars?', answer: '"I\'m sorry, I have plans. Maybe next time!"' },
+  { type: 'Tempting 😍', text: 'Can you come to a free concert tonight?', answer: '"I\'d love to! Sounds amazing!"' },
+  { type: 'Absurd 🤪', text: 'Could you teach my class next week?', answer: '"I\'d love to, but I can\'t. I\'m too busy!"' },
+  { type: 'Tempting 😍', text: 'Can you join us for dinner at a 5-star restaurant?', answer: '"Sure, why not? Count me in!"' },
+  { type: 'Absurd 🤪', text: 'Could you run a marathon with me tomorrow morning?', answer: '"I\'d love to, but I can\'t. I\'m too tired!"' },
+  { type: 'Tempting 😍', text: 'Can you come to a surprise party for your best friend?', answer: '"I\'d love to! Sounds great!"' },
+  { type: 'Absurd 🤪', text: 'Could you move to another country next week?', answer: '"I\'m sorry, I have plans. Maybe next time!"' }
+];
+const exitColors = ['rgba(123,47,190,0.2)', 'rgba(0,87,255,0.2)', 'rgba(0,200,83,0.2)', 'rgba(255,59,48,0.2)', 'rgba(0,188,212,0.2)', 'rgba(233,30,140,0.2)', 'rgba(255,184,0,0.2)', 'rgba(142,36,170,0.2)'];
+const exitBorders = ['rgba(123,47,190,0.5)', 'rgba(0,87,255,0.5)', 'rgba(0,200,83,0.5)', 'rgba(255,59,48,0.5)', 'rgba(0,188,212,0.5)', 'rgba(233,30,140,0.5)', 'rgba(255,184,0,0.5)', 'rgba(142,36,170,0.5)'];
+
+function initExit() {
+  const grid = document.getElementById('exitInvitations');
+  if (grid.innerHTML !== '') return;
+  exitInvitationsData.forEach((inv, i) => {
+    const card = document.createElement('div');
+    card.className = 'exit-inv-card';
+    card.style.background = exitColors[i];
+    card.style.border = '2px solid ' + exitBorders[i];
+    card.innerHTML = `<div class="exit-inv-type">${inv.type}</div><div class="exit-inv-text">${inv.text}</div><div class="exit-inv-answer">${inv.answer}</div>`;
+    card.onclick = () => card.classList.toggle('revealed');
+    grid.appendChild(card);
+  });
+}
+
+// ===== INIT =====
+goSlide(0);
+</script>
+</body>
+</html>
